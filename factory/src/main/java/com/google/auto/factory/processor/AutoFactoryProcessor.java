@@ -268,7 +268,7 @@ public final class AutoFactoryProcessor extends AbstractProcessor {
                 .publicMethod()
                 .passedParameters(passedParameters)
                 .isVarArgs(abstractMethod.isVarArgs())
-                .exceptions(abstractMethod.getThrownTypes())
+                .exceptions(methodType.getThrownTypes())
                 .build());
       }
     }
