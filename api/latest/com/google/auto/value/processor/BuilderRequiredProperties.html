@@ -89,7 +89,7 @@ loadScripts(document, 'script');</script>
  whether a certain primitive property has been set.
 
  <p>Additionally, for Kotlin constructors with default parameters, we track exactly which
- properties have been set so we can invoke the constructor thas has a bitmask indicating the
+ properties have been set so we can invoke the constructor that has a bitmask indicating the
  properties to be defaulted.
 
  <p>The public methods in this class are accessed reflectively from the <code>builder.vm</code>
@@ -97,7 +97,7 @@ loadScripts(document, 'script');</script>
  class corresponding to the builder being generated. A reference like <code>
  $builderRequiredProperties.markAsSet($p)</code> calls the method <a href="#markAsSet(com.google.auto.value.processor.AutoValueishProcessor.Property)"><code>markAsSet(com.google.auto.value.processor.AutoValueishProcessor.Property)</code></a> with the given
  parameter. A reference like <code>$builderRequiredProperties.requiredProperties</code> is shorthand
- for <a href="#getRequiredProperties()"><code>$builderRequiredProperties.getProperties()</code></a>.</div>
+ for <a href="#getRequiredProperties()"><code>$builderRequiredProperties.getRequiredProperties()</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
