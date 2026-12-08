@@ -65,7 +65,7 @@ class ErrorReporter {
    * an error.
    *
    * @param e the element to which it pertains
-   * @param format the format string for the text of the warning
+   * @param format the format string for the text of the error
    * @param args arguments for the format string
    */
   @FormatMethod

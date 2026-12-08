@@ -81,7 +81,7 @@ class BuilderSpec {
 
   /**
    * Determines if the {@code @AutoValue} class for this instance has a correct nested
-   * {@code @AutoValue.Builder} class or interface and return a representation of it in an {@code
+   * {@code @AutoValue.Builder} class or interface and returns a representation of it in an {@code
    * Optional} if so.
    */
   Optional<Builder> getBuilder() {

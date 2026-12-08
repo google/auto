@@ -129,7 +129,7 @@ abstract class BuilderMethodClassifier<E extends Element> {
   /**
    * Returns the set of properties that have getters in the builder. If a property is defined by an
    * abstract method in the {@code @AutoValue} class called {@code foo()} or {@code getFoo()} then
-   * the name of the property is {@code foo}, If the builder also has a method of the same name
+   * the name of the property is {@code foo}. If the builder also has a method of the same name
    * ({@code foo()} or {@code getFoo()}) then the set returned here will contain {@code foo}.
    */
   ImmutableMap<String, BuilderSpec.PropertyGetter> builderGetters() {
@@ -210,7 +210,7 @@ abstract class BuilderMethodClassifier<E extends Element> {
     return errorReporter.errorCount() == startErrorCount;
   }
 
-  /** Classifies a method and update the state of this object based on what is found. */
+  /** Classifies a method and updates the state of this object based on what is found. */
   private void classifyMethod(ExecutableElement method) {
     switch (method.getParameters().size()) {
       case 0:
@@ -569,7 +569,7 @@ abstract class BuilderMethodClassifier<E extends Element> {
    * builder will then be {@code Builder<T>} where this {@code T} is a <i>different</i> type
    * variable. However, we've used {@link TypeVariables} to ensure that the {@code T} in {@code
    * ImmutableSet<T>} is actually the one from {@code Builder<T>} instead of the original one from
-   * {@code Foo<T>}.}
+   * {@code Foo<T>}.
    *
    * @param copyOfMethod the candidate method to do the copy, {@code
    *     ImmutableSet.copyOf(Collection<? extends E>)} or {@code ImmutableSet.copyOf(E[])} in the

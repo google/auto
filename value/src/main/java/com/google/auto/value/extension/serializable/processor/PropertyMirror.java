@@ -26,6 +26,7 @@ import javax.lang.model.type.TypeMirror;
  *   <li>The type would be T.
  *   <li>The name would be x.
  *   <li>The method would be getX.
+ * </ol>
  */
 final class PropertyMirror {
 

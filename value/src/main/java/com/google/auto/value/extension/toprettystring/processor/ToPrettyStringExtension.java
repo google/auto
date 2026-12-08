@@ -399,7 +399,7 @@ public final class ToPrettyStringExtension extends AutoValueExtension {
           elements.getTypeElement("com.google.common.collect.Multimap"), keyType, valueType);
     }
 
-    /** Returns a valid Java identifier for method or variable of type {@code type}. */
+    /** Returns a valid Java identifier for a method or variable of type {@code type}. */
     private String nameForType(TypeMirror type) {
       return type.accept(
           new SimpleTypeVisitor8<String, Void>() {

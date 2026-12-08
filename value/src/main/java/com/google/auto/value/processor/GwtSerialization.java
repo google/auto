@@ -148,10 +148,10 @@ class GwtSerialization {
     }
 
     /**
-     * Returns a string to be inserted before the call to the readFoo() call so that the expression
-     * can be assigned to the given type. For primitive types and String, the readInt() etc methods
-     * already return the right type so the string is empty. For other types, the string is a cast
-     * like "(Foo) ".
+     * Returns a string to be inserted before the readFoo() call so that the expression can be
+     * assigned to the given type. For primitive types and String, the readInt() etc methods already
+     * return the right type so the string is empty. For other types, the string is a cast like
+     * "(Foo) ".
      */
     public String getGwtCast() {
       if (property.getKind().isPrimitive() || getType().equals("String")) {

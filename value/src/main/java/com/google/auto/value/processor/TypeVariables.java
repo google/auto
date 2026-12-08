@@ -75,8 +75,8 @@ final class TypeVariables {
    *
    * @param methods the methods whose return types are to be rewritten.
    * @param sourceType the class containing those methods ({@code Foo} in the example).
-   * @param targetType the class to translate the methods into ({@code Foo.Builder<T>}) in the
-   *     example.
+   * @param targetType the class to translate the methods into ({@code Foo.Builder<T>} in the
+   *     example).
    */
   static ImmutableMap<ExecutableElement, AnnotatedTypeMirror> rewriteReturnTypes(
       Types typeUtils,

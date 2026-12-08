@@ -135,7 +135,7 @@ public class GwtCompilationTest {
   }
 
   /**
-   * Test where the serialized properties don't include generics, so a {@code @SuppressWarnings}
+   * Test where the serialized properties include generics, so a {@code @SuppressWarnings}
    * annotation is needed.
    */
   @Test

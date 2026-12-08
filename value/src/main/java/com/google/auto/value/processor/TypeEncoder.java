@@ -51,7 +51,7 @@ import javax.lang.model.util.Types;
  * spell out a type like {@code java.util.List<? extends java.lang.Number>}, except that wherever a
  * class name appears it is replaced by a special token. So the spelling might actually be {@code
  * `java.util.List`<? extends `java.lang.Number`>}. Then once the entire class has been generated,
- * {@code #decode} scans for these tokens to determine what classes need to be imported, and
+ * {@link #decode} scans for these tokens to determine what classes need to be imported, and
  * replaces the tokens with the correct spelling given the imports. So here, {@code java.util.List}
  * would be imported, and the final spelling would be {@code List<? extends Number>} (knowing that
  * {@code Number} is implicitly imported). The special token {@code `import`} marks where the

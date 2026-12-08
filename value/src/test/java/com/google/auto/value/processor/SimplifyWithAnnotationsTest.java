@@ -42,18 +42,17 @@ import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
 
 /**
- * This test verifies the method {@link TypeEncoder#encodeWithAnnotations(TypeMirror).
- * It takes a list of "type spellings", like {@code @Nullable String}, and compiles a class
- * with one field for each spelling. So there might be a field {@code @Nullable String x2;}.
- * Then it examines each compiled field to extract its {@code TypeMirror}, and uses the
- * {@code TypeSimplifier} method to reconvert that into a string. It should get back the same
- * type spelling in each case.
+ * This test verifies the method {@link TypeEncoder#encodeWithAnnotations(TypeMirror)}. It takes a
+ * list of "type spellings", like {@code @Nullable String}, and compiles a class with one field for
+ * each spelling. So there might be a field {@code @Nullable String x2;}. Then it examines each
+ * compiled field to extract its {@code TypeMirror}, and uses the {@code TypeSimplifier} method to
+ * reconvert that into a string. It should get back the same type spelling in each case.
  *
- * <p>I originally tried to write a less convoluted test using compile-testing. In my test,
- * each type to be tested was an actual type in the test class (the type of a field, or the
- * return type of a method). However, I found that if I examined these types by looking up a class
- * with {@link javax.lang.model.util.Elements#getTypeElement} and following through to the type
- * of interest, it never had any type annotations.
+ * <p>I originally tried to write a less convoluted test using compile-testing. In my test, each
+ * type to be tested was an actual type in the test class (the type of a field, or the return type
+ * of a method). However, I found that if I examined these types by looking up a class with {@link
+ * javax.lang.model.util.Elements#getTypeElement} and following through to the type of interest, it
+ * never had any type annotations.
  *
  * @author emcmanus@google.com (Éamonn McManus)
  */

@@ -131,7 +131,7 @@ public abstract class AutoValueExtension {
      * }</pre>
      *
      * ...then the type of the {@code bar} property in {@code Foo} is actually {@code String}, but
-     * the {@code ExecutableElement} will be the the method in {@code Parent}, whose return type is
+     * the {@code ExecutableElement} will be the method in {@code Parent}, whose return type is
      * {@code T}.
      */
     Map<String, ExecutableElement> properties();
@@ -365,7 +365,7 @@ public abstract class AutoValueExtension {
    * options, using {@link ProcessingEnvironment#getOptions()}.
    *
    * <p>The actual incremental type of the AutoValue processor as a whole will be the loosest
-   * incremental types of the Extensions present in the annotation processor path. The default
+   * incremental type of the Extensions present in the annotation processor path. The default
    * returned value is {@link IncrementalExtensionType#UNKNOWN}, which will disable incremental
    * annotation processing entirely.
    */
@@ -526,7 +526,7 @@ public abstract class AutoValueExtension {
    * }
    * }</pre>
    *
-   * <p>Here, {@code <autoValueClass>} is {@link Context#autoValueClass()}.}
+   * <p>Here, {@code <autoValueClass>} is {@link Context#autoValueClass()}.
    *
    * @param context The {@link Context} of the code generation for this class.
    * @param className The simple name of the resulting class. The returned code will be written to a

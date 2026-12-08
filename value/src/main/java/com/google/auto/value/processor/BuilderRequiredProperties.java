@@ -41,7 +41,7 @@ import java.util.stream.Stream;
  * whether a certain primitive property has been set.
  *
  * <p>Additionally, for Kotlin constructors with default parameters, we track exactly which
- * properties have been set so we can invoke the constructor thas has a bitmask indicating the
+ * properties have been set so we can invoke the constructor that has a bitmask indicating the
  * properties to be defaulted.
  *
  * <p>The public methods in this class are accessed reflectively from the {@code builder.vm}
@@ -49,7 +49,7 @@ import java.util.stream.Stream;
  * class corresponding to the builder being generated. A reference like {@code
  * $builderRequiredProperties.markAsSet($p)} calls the method {@link #markAsSet} with the given
  * parameter. A reference like {@code $builderRequiredProperties.requiredProperties} is shorthand
- * for {@link #getRequiredProperties() $builderRequiredProperties.getProperties()}.
+ * for {@link #getRequiredProperties() $builderRequiredProperties.getRequiredProperties()}.
  */
 public abstract class BuilderRequiredProperties {
   static final BuilderRequiredProperties EMPTY = of(ImmutableSet.of(), ImmutableSet.of());
