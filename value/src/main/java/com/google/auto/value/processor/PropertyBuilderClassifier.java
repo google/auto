@@ -388,12 +388,12 @@ class PropertyBuilderClassifier {
                           annotationsForGeneratedMember(
                               parameter,
                               Optional.of(parameterType),
-                              method.getEnclosingElement(),
+                              builderMethodClassifier.builderType(),
                               typeUtils,
                               ElementType.PARAMETER,
                               parameterTypeIsNullable));
                   return annotations
-                      + TypeEncoder.encode(parameter.asType())
+                      + TypeEncoder.encodeWithAnnotations(parameterType)
                       + " "
                       + parameter.getSimpleName();
                 })
@@ -402,7 +402,7 @@ class PropertyBuilderClassifier {
         annotationsForGeneratedMember(
             method,
             Optional.of(barBuilderAnnotatedType),
-            method.getEnclosingElement(),
+            builderMethodClassifier.builderType(),
             typeUtils,
             ElementType.METHOD,
             /* omitNullable= */ false);

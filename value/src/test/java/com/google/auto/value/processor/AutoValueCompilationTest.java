@@ -4558,6 +4558,113 @@ public class AutoValueCompilationTest {
         .contains("@Baz.NonNull\n    @Override\n    public Baz build()");
   }
 
+  /**
+   * An annotation that is both {@code TYPE_USE} and {@code PARAMETER} on a property-builder method
+   * parameter must still appear on the corresponding parameter of the generated method.
+   */
+  @Test
+  public void typeUseAndParameterAnnotationOnPropertyBuilderParameter() {
+    JavaFileObject javaFileObject =
+        JavaFileObjects.forSourceLines(
+            "foo.bar.Baz",
+            "package foo.bar;",
+            "",
+            "import com.google.auto.value.AutoValue;",
+            "import com.google.common.collect.ImmutableSortedSet;",
+            "import java.lang.annotation.ElementType;",
+            "import java.lang.annotation.Target;",
+            "import java.util.Comparator;",
+            "",
+            "@AutoValue",
+            "public abstract class Baz {",
+            "  @Target({ElementType.PARAMETER, ElementType.TYPE_USE})",
+            "  public @interface Both {}",
+            "",
+            "  public abstract ImmutableSortedSet<String> names();",
+            "",
+            "  public static Builder builder() {",
+            "    return new AutoValue_Baz.Builder();",
+            "  }",
+            "",
+            "  @AutoValue.Builder",
+            "  public abstract static class Builder {",
+            "    public abstract ImmutableSortedSet.Builder<String> namesBuilder(",
+            "        @Both Comparator<String> comparator);",
+            "",
+            "    public abstract Baz build();",
+            "  }",
+            "}");
+    Compilation compilation =
+        javac()
+            .withProcessors(new AutoValueProcessor(), new AutoValueBuilderProcessor())
+            .compile(javaFileObject);
+    assertThat(compilation).succeeded();
+    assertThat(compilation)
+        .generatedSourceFile("foo.bar.AutoValue_Baz")
+        .contentsAsUtf8String()
+        .contains("namesBuilder(@Baz.Both Comparator<String> comparator)");
+  }
+
+  /**
+   * A package-private annotation on a property-builder method inherited from a super-interface in
+   * another package is not visible from the generated builder, so it must not be copied.
+   */
+  @Test
+  public void packagePrivateAnnotationOnInheritedPropertyBuilderMethod() {
+    JavaFileObject annotation =
+        JavaFileObjects.forSourceLines(
+            "other.Hidden",
+            "package other;",
+            "",
+            "import java.lang.annotation.ElementType;",
+            "import java.lang.annotation.Target;",
+            "",
+            "@Target({ElementType.METHOD, ElementType.PARAMETER})",
+            "@interface Hidden {}");
+    JavaFileObject superInterface =
+        JavaFileObjects.forSourceLines(
+            "other.BaseBuilder",
+            "package other;",
+            "",
+            "import com.google.common.collect.ImmutableSortedSet;",
+            "import java.util.Comparator;",
+            "",
+            "public interface BaseBuilder {",
+            "  @Hidden",
+            "  ImmutableSortedSet.Builder<String> namesBuilder(@Hidden Comparator<String> c);",
+            "}");
+    JavaFileObject javaFileObject =
+        JavaFileObjects.forSourceLines(
+            "foo.bar.Baz",
+            "package foo.bar;",
+            "",
+            "import com.google.auto.value.AutoValue;",
+            "import com.google.common.collect.ImmutableSortedSet;",
+            "",
+            "@AutoValue",
+            "public abstract class Baz {",
+            "  public abstract ImmutableSortedSet<String> names();",
+            "",
+            "  public static Builder builder() {",
+            "    return new AutoValue_Baz.Builder();",
+            "  }",
+            "",
+            "  @AutoValue.Builder",
+            "  public interface Builder extends other.BaseBuilder {",
+            "    Baz build();",
+            "  }",
+            "}");
+    Compilation compilation =
+        javac()
+            .withProcessors(new AutoValueProcessor(), new AutoValueBuilderProcessor())
+            .compile(annotation, superInterface, javaFileObject);
+    assertThat(compilation).succeeded();
+    assertThat(compilation)
+        .generatedSourceFile("foo.bar.AutoValue_Baz")
+        .contentsAsUtf8String()
+        .doesNotContain("Hidden");
+  }
+
   private static String sorted(String... imports) {
     return stream(imports).sorted().collect(joining("\n"));
   }

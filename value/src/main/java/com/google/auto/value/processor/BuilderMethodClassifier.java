@@ -113,6 +113,11 @@ abstract class BuilderMethodClassifier<E extends Element> {
     this.nullables = nullables;
   }
 
+  /** The {@code @AutoValue.Builder} (or {@code @AutoBuilder}) type whose methods are classified. */
+  TypeElement builderType() {
+    return builderType;
+  }
+
   /**
    * Returns a multimap from the name of a property to the methods that set it. If the property is
    * defined by an abstract method in the {@code @AutoValue} class called {@code foo()} or {@code
