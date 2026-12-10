@@ -55,11 +55,9 @@ public final class GeneratedAnnotationSpecs {
   }
 
   /**
-   * Returns {@code @Generated("processorClass")} for the target {@code SourceVersion}.
-   *
-   * <p>Returns {@code javax.annotation.processing.Generated} for JDK 9 and newer, {@code
-   * javax.annotation.Generated} for earlier releases, and Optional#empty()} if the annotation is
-   * not available.
+   * Returns {@code @Generated("processorClass")} if a generated annotation is {@linkplain
+   * GeneratedAnnotations#generatedAnnotation(Elements, SourceVersion) available for the target
+   * source version}.
    */
   public static Optional<AnnotationSpec> generatedAnnotationSpec(
       Elements elements, SourceVersion sourceVersion, Class<?> processorClass) {
@@ -68,12 +66,9 @@ public final class GeneratedAnnotationSpecs {
   }
 
   /**
-   * Returns {@code @Generated(value = "processorClass", comments = "comments")} for the target
-   * {@code SourceVersion}.
-   *
-   * <p>Returns {@code javax.annotation.processing.Generated} for JDK 9 and newer, {@code
-   * javax.annotation.Generated} for earlier releases, and Optional#empty()} if the annotation is
-   * not available.
+   * Returns {@code @Generated(value = "processorClass", comments = "comments")} if a generated
+   * annotation is {@linkplain GeneratedAnnotations#generatedAnnotation(Elements, SourceVersion)
+   * available for the target source version}.
    */
   public static Optional<AnnotationSpec> generatedAnnotationSpec(
       Elements elements, SourceVersion sourceVersion, Class<?> processorClass, String comments) {

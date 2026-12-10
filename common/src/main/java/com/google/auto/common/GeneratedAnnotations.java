@@ -47,16 +47,21 @@ public final class GeneratedAnnotations {
    * Returns the element corresponding to the {@code @Generated} annotation present at the target
    * {@code SourceVersion}.
    *
-   * <p>Returns {@code javax.annotation.processing.Generated} for JDK 9 and newer, {@code
-   * javax.annotation.Generated} for earlier releases, and Optional#empty()} if the annotation is
-   * not available.
+   * <p>For Java 9 and later, looks for {@code javax.annotation.processing.Generated}. For Java 8
+   * and earlier, looks for {@code jakarta.annotation.Generated} and then {@code
+   * javax.annotation.Generated}. Returns {@link Optional#empty()} if no applicable annotation is
+   * available.
    */
   public static Optional<TypeElement> generatedAnnotation(
       Elements elements, SourceVersion sourceVersion) {
-    return Optional.ofNullable(
-        elements.getTypeElement(
-            sourceVersion.compareTo(SourceVersion.RELEASE_8) > 0
-                ? "javax.annotation.processing.Generated"
-                : "javax.annotation.Generated"));
+    if (sourceVersion.compareTo(SourceVersion.RELEASE_8) > 0) {
+      return Optional.ofNullable(elements.getTypeElement("javax.annotation.processing.Generated"));
+    }
+
+    TypeElement jakartaGenerated = elements.getTypeElement("jakarta.annotation.Generated");
+    if (jakartaGenerated != null) {
+      return Optional.of(jakartaGenerated);
+    }
+    return Optional.ofNullable(elements.getTypeElement("javax.annotation.Generated"));
   }
 }
