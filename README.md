@@ -1,7 +1,5 @@
 # Auto
 
-[![Build Status](https://github.com/google/auto/actions/workflows/ci.yml/badge.svg)](https://github.com/google/auto/actions/workflows/ci.yml)
-
 A collection of source code generators for [Java][java].
 
 ## Overview
