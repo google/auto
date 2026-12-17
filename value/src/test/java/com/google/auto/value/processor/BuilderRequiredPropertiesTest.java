@@ -290,6 +290,18 @@ public final class BuilderRequiredPropertiesTest {
   }
 
   @Test
+  public void getAnyMissing_withDefaults_onlyLastRequired() {
+    // The bit for the required property is only in the last bitmask field. It should not also be
+    // checked in earlier fields at the same bit position mod 32.
+    assertThat(builderRequiredPropertiesWithOnlyLastRequired(33).getAnyMissing())
+        .isEqualTo("(~set$1 & 1) != 0");
+    assertThat(builderRequiredPropertiesWithOnlyLastRequired(36).getAnyMissing())
+        .isEqualTo("(~set$1 & 8) != 0");
+    assertThat(builderRequiredPropertiesWithOnlyLastRequired(65).getAnyMissing())
+        .isEqualTo("(~set$2 & 1) != 0");
+  }
+
+  @Test
   public void hex() {
     assertThat(BuilderRequiredProperties.hex(0x0)).isEqualTo("0");
     assertThat(BuilderRequiredProperties.hex(0x1)).isEqualTo("1");
@@ -317,6 +329,15 @@ public final class BuilderRequiredPropertiesTest {
     ImmutableSet<Property> allProperties = fakePropertiesWithDefaults(primitiveCount);
     ImmutableSet<Property> requiredProperties =
         allProperties.stream().filter(p -> !p.hasDefault()).collect(toImmutableSet());
+    return BuilderRequiredProperties.of(allProperties, requiredProperties);
+  }
+
+  private BuilderRequiredProperties builderRequiredPropertiesWithOnlyLastRequired(int count) {
+    ImmutableSet<Property> allProperties =
+        IntStream.range(0, count)
+            .mapToObj(i -> fakeProperty("x" + i, intType, /* hasDefault= */ i < count - 1))
+            .collect(toImmutableSet());
+    ImmutableSet<Property> requiredProperties = ImmutableSet.of(Iterables.getLast(allProperties));
     return BuilderRequiredProperties.of(allProperties, requiredProperties);
   }
 

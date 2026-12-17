@@ -95,7 +95,7 @@ public abstract class BuilderRequiredProperties {
    * doesn't handle long values natively. By the time you have that many properties you are probably
    * not going to notice the difference between 5 ints or 2 longs plus an int.
    */
-  final ImmutableList<BitmaskField> bitmaskFields;
+  private final ImmutableList<BitmaskField> bitmaskFields;
 
   /**
    * Represents a field in which we will record which tracked properties from a certain set have
@@ -302,7 +302,7 @@ public abstract class BuilderRequiredProperties {
     @Override
     public String getAnyMissing() {
       Stream<String> primitiveConditions =
-          bitmaskFields.stream().map(field -> field.name + " != " + field.allRequiredBitmask);
+          super.bitmaskFields.stream().map(field -> field.name + " != " + field.allRequiredBitmask);
       Stream<String> nonPrimitiveConditions =
           requiredProperties.stream()
               .filter(p -> !trackedPropertyToIndex.containsKey(p))
@@ -328,8 +328,9 @@ public abstract class BuilderRequiredProperties {
     @Override
     String allRequiredBitmask(
         ImmutableList<Property> trackedProperties, int bitBase, int remainingBits) {
+      int bitCount = min(32, remainingBits);
       int requiredBits = 0;
-      for (int bit = 0; bit < remainingBits; bit++) {
+      for (int bit = 0; bit < bitCount; bit++) {
         Property p = trackedProperties.get(bitBase + bit);
         if (requiredProperties.contains(p)) {
           requiredBits |= 1 << bit;
@@ -348,7 +349,7 @@ public abstract class BuilderRequiredProperties {
      */
     @Override
     public String getAnyMissing() {
-      return bitmaskFields.stream()
+      return super.bitmaskFields.stream()
           .filter(field -> !field.allRequiredBitmask.equals("0"))
           .map(field -> "(~" + field.name + " & " + field.allRequiredBitmask + ") != 0")
           .collect(joining("\n|| "));
@@ -384,19 +385,18 @@ public abstract class BuilderRequiredProperties {
         defaultedBitmasksBuilder.add(defaultedBitmask);
       }
       ImmutableList<Integer> defaultedBitmasks = defaultedBitmasksBuilder.build();
-      return IntStream.range(0, bitmaskFields.size())
-          .mapToObj(
-              i -> {
-                int defaultedBitmask = defaultedBitmasks.get(i);
-                switch (defaultedBitmask) {
-                  case 0:
-                    return "0";
-                  case ~0:
-                    return "~" + bitmaskFields.get(i).name;
-                  default:
-                    return "~" + bitmaskFields.get(i).name + " & " + hex(defaultedBitmask);
-                }
-              })
+      return IntStream.range(0, super.bitmaskFields.size())
+          .mapToObj(i -> {
+            int defaultedBitmask = defaultedBitmasks.get(i);
+            switch (defaultedBitmask) {
+              case 0:
+                return "0";
+              case ~0:
+                return "~" + super.bitmaskFields.get(i).name;
+              default:
+                return "~" + super.bitmaskFields.get(i).name + " & " + hex(defaultedBitmask);
+            }
+          })
           .collect(joining(",\n", ",\n", ",\nnull"));
     }
   }
