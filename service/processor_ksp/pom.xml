@@ -42,7 +42,7 @@
 
   <properties>
     <maven.compiler.release>${java.version}</maven.compiler.release>
-    <kotlin.version>2.4.21</kotlin.version>
+    <kotlin.version>2.5.0</kotlin.version>
     <kotlin.compiler.languageVersion>2.0</kotlin.compiler.languageVersion>
     <kotlin.compiler.apiVersion>2.0</kotlin.compiler.apiVersion>
     <kotlin.compiler.jdkRelease>${java.version}</kotlin.compiler.jdkRelease>
@@ -65,7 +65,7 @@
     <dependency>
       <groupId>com.google.devtools.ksp</groupId>
       <artifactId>symbol-processing-api</artifactId>
-      <version>2.3.14</version>
+      <version>2.3.15</version>
     </dependency>
     <dependency>
       <groupId>com.google.guava</groupId>
