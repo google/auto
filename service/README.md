@@ -51,12 +51,17 @@ annotation-processor classpath.
 
 In Maven, you can write:
 
+If you are publishing a library, set the annotation dependency's scope to
+`provided` so that it remains available at compile time without becoming a
+transitive dependency for consumers.
+
 ```xml
 <dependencies>
   <dependency>
     <groupId>com.google.auto.service</groupId>
     <artifactId>auto-service-annotations</artifactId>
     <version>${auto-service.version}</version>
+    <scope>provided</scope>
   </dependency>
 </dependencies>
 
