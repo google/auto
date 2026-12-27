@@ -101,8 +101,8 @@ final class $generatedClass {
   #foreach ($p in $props)
 
     @`java.lang.Override`
-    $p.access $p.type ${p.getter}() {
-      throw new UnsupportedOperationException(${kindGetter}().toString());
+    $p.access $p.type ${p.getter}($p.receiver("Parent_", $actualTypes)) {
+      throw new UnsupportedOperationException(${kindGetter.name}().toString());
     }
 
   #end
@@ -133,7 +133,7 @@ final class $generatedClass {
     private Impl_$p() {}
 
     @`java.lang.Override`
-    public void ${p.getter}() {}
+    public void ${p.getter}($p.receiver("Impl_$p", $actualTypes)) {}
 
     #if ($serializable)
 
@@ -183,7 +183,7 @@ final class $generatedClass {
     }
 
     @`java.lang.Override`
-    public $p.type ${p.getter}() {
+    public $p.type ${p.getter}($p.receiver("Impl_$p", $actualTypes)) {
       return $p;
     }
 
@@ -204,7 +204,7 @@ final class $generatedClass {
     public boolean equals($equalsParameterType x) {
       if (x instanceof $origClass) {
         $origClass$wildcardTypes that = ($origClass$wildcardTypes) x;
-        return this.${kindGetter}() == that.${kindGetter}()
+        return this.${kindGetter.name}() == that.${kindGetter.name}()
             && #equalsThatExpression($p "Impl_$p");
       } else {
         return false;
@@ -225,7 +225,7 @@ final class $generatedClass {
   #end
 
     @`java.lang.Override`
-    public $kindType ${kindGetter}() {
+    public $kindType ${kindGetter.name}($kindGetter.receiver("Impl_$p", $actualTypes)) {
       return ${kindType}.$propertyToKind[$p.name];
     }
 
