@@ -15,6 +15,8 @@
  */
 package com.google.auto.value.processor;
 
+import static com.google.common.base.StandardSystemProperty.JAVA_SPECIFICATION_VERSION;
+import static com.google.common.truth.TruthJUnit.assume;
 import static com.google.testing.compile.CompilationSubject.assertThat;
 import static com.google.testing.compile.Compiler.javac;
 
@@ -244,6 +246,43 @@ public class AutoOneOfCompilationTest {
     assertThat(compilation)
         .generatedSourceFile("foo.bar.AutoOneOf_TaskResult")
         .hasSourceEquivalentTo(expectedOutput);
+  }
+
+  @Test
+  public void typeUseAnnotationsOnKindGetterReceiverAreCopied() {
+    // Some versions of JDK 8 do not report type-use annotations.
+    assume().that(Double.parseDouble(JAVA_SPECIFICATION_VERSION.value())).isAtLeast(9.0);
+    JavaFileObject annotation =
+        JavaFileObjects.forSourceLines(
+            "foo.bar.Mark",
+            "package foo.bar;",
+            "import java.lang.annotation.ElementType;",
+            "import java.lang.annotation.Target;",
+            "@Target(ElementType.TYPE_USE)",
+            "public @interface Mark {}");
+    JavaFileObject result =
+        JavaFileObjects.forSourceLines(
+            "foo.bar.Result",
+            "package foo.bar;",
+            "import com.google.auto.value.AutoOneOf;",
+            "@AutoOneOf(Result.Kind.class)",
+            "abstract class Result<T> {",
+            "  enum Kind {VALUE, EMPTY}",
+            "  abstract Kind getKind(@Mark Result<@Mark T> this);",
+            "  abstract T value();",
+            "  abstract void empty();",
+            "}");
+    Compilation compilation =
+        javac().withProcessors(new AutoOneOfProcessor()).compile(annotation, result);
+    assertThat(compilation).succeeded();
+    assertThat(compilation)
+        .generatedSourceFile("foo.bar.AutoOneOf_Result")
+        .contentsAsUtf8String()
+        .contains("getKind(@Mark Impl_value<@Mark T> this)");
+    assertThat(compilation)
+        .generatedSourceFile("foo.bar.AutoOneOf_Result")
+        .contentsAsUtf8String()
+        .contains("getKind(@Mark Impl_empty<@Mark T> this)");
   }
 
   @Test

@@ -266,7 +266,7 @@ public class AutoOneOfProcessor extends AutoValueishProcessor {
             /* annotatedPropertyFields= */ ImmutableListMultimap.of(),
             /* annotatedPropertyMethods= */ ImmutableListMultimap.of(),
             nullables);
-    vars.kindGetter = kindGetter.getSimpleName().toString();
+    vars.kindGetter = new SimpleMethod(kindGetter);
     vars.kindType = TypeEncoder.encode(kindGetter.getReturnType());
     TypeElement javaIoSerializable = elementUtils().getTypeElement("java.io.Serializable");
     vars.serializable =

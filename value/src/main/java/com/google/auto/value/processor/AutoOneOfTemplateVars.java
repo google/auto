@@ -38,8 +38,8 @@ class AutoOneOfTemplateVars extends AutoValueishTemplateVars {
   /** The encoded name of the "kind" enum class. */
   String kindType;
 
-  /** The name of the method that gets the kind of the current {@code @AutoOneOf} instance. */
-  String kindGetter;
+  /** The method that gets the kind of the current {@code @AutoOneOf} instance. */
+  SimpleMethod kindGetter;
 
   /** Maps property names like {@code dog} to enum constants like {@code DOG}. */
   Map<String, String> propertyToKind;
